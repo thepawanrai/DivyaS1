@@ -75,7 +75,7 @@ export const SITE_CONFIG: SiteConfig = {
   shortBrandName: 'DivyaShakti',
   tagline: 'Discover the Divine Power.',
   philosophy: 'Ancient Wisdom. Rare Modalities. Modern Learning.',
-  location: 'Delhi, India',
+  location: 'Noida, India',
   description:
     'A dedicated Occult Sciences learning platform bringing together rare, specialised and authentic Occult Modalities from different traditions.',
   credentials: [
@@ -88,7 +88,7 @@ export const SITE_CONFIG: SiteConfig = {
       detail: 'Committed to structured educational delivery and quality standards.',
     },
     {
-      label: 'Based in Delhi, India',
+      label: 'Based in Noida, India',
       detail: 'Serving curious learners, spiritual seekers and practitioners online.',
     },
   ],

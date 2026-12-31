@@ -1843,7 +1843,7 @@ export const LIVE_BATCH_SLOTS = [
 
 export const ABOUT_SECTIONS = {
   introduction:
-    'DivyaShakti Occult Sciences is a dedicated Occult Sciences learning platform based in Delhi, India, bringing together rare, specialised and authentic Occult Modalities from different traditions.',
+    'DivyaShakti Occult Sciences is a dedicated Occult Sciences learning platform based in Noida, India, bringing together rare, specialised and authentic Occult Modalities from different traditions.',
   vision:
     'To establish DivyaShakti as a recognised destination for specialised Occult Sciences learning, bringing together ancient wisdom, rare modalities and modern educational experiences.',
   mission:

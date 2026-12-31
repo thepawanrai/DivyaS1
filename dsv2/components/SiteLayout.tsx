@@ -677,13 +677,6 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
               >
                 Refund Policy
               </a>
-              <span aria-hidden="true">&middot;</span>
-              <a
-                href="/disclaimer"
-                onClick={makeNavHandler(onNavigate, '/disclaimer')}
-              >
-                Disclaimer
-              </a>
             </nav>
 
             <p className="ds-lp-footer-copy">
@@ -884,14 +877,16 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
                     Refund Policy
                   </a>
                 </li>
-                <li>
-                  <a
-                    href="/disclaimer"
-                    onClick={makeNavHandler(onNavigate, '/disclaimer')}
-                  >
-                    Disclaimer
-                  </a>
-                </li>
+                {currentPath === '/' && (
+                  <li>
+                    <a
+                      href="/disclaimer"
+                      onClick={makeNavHandler(onNavigate, '/disclaimer')}
+                    >
+                      Disclaimer
+                    </a>
+                  </li>
+                )}
                 <li>
                   <a
                     href="/community-rules"
@@ -960,9 +955,9 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
           >
             <defs>
               <linearGradient id="dsFooterWatermarkGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#F3D77B" stopOpacity="0.22" />
-                <stop offset="58%" stopColor="#D9AF45" stopOpacity="0.1" />
-                <stop offset="100%" stopColor="#B58A28" stopOpacity="0.015" />
+                <stop offset="0%" stopColor="#F3D77B" stopOpacity="0.28" />
+                <stop offset="58%" stopColor="#D9AF45" stopOpacity="0.13" />
+                <stop offset="100%" stopColor="#B58A28" stopOpacity="0.019" />
               </linearGradient>
             </defs>
             <text

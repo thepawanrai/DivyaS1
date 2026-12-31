@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'DivyaShakti Occult Sciences – Discover the Divine Power',
   description:
-    'Explore ancient wisdom, rare occult modalities, live masterclasses, and structured spiritual learning programs with DivyaShakti Occult Sciences, Delhi, India.',
+    'Explore ancient wisdom, rare occult modalities, live masterclasses, and structured spiritual learning programs with DivyaShakti Occult Sciences, Noida, India.',
   icons: {
     icon: '/assets/images/divyashakti-favicon.png',
     apple: '/assets/images/divyashakti-favicon.png',
@@ -54,7 +54,7 @@ const jsonLd = {
   slogan: 'Discover the Divine Power.',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Delhi',
+    addressLocality: 'Noida',
     addressCountry: 'IN',
   },
   sameAs: [

@@ -91,7 +91,7 @@ export const AboutMegaMenu: React.FC<AboutMegaMenuProps> = ({ onNavigate, onClos
           </a>
 
           <p className="ds-megamenu-featured-meta">
-            MSME Registered &middot; ISO 9001:2015 &middot; Delhi, India
+            MSME Registered &middot; ISO 9001:2015 &middot; Noida, India
           </p>
         </aside>
       </div>

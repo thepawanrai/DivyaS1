@@ -157,7 +157,7 @@ export default function App() {
     if (loc.pathname === '/') {
       title = 'DivyaShakti Occult Sciences – Discover the Divine Power';
       description =
-        'Explore ancient wisdom, rare occult modalities, live masterclasses and structured spiritual learning programs with DivyaShakti Occult Sciences, Delhi, India.';
+        'Explore ancient wisdom, rare occult modalities, live masterclasses and structured spiritual learning programs with DivyaShakti Occult Sciences, Noida, India.';
       jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'EducationalOrganization',
@@ -166,7 +166,7 @@ export default function App() {
         description: SITE_CONFIG.description,
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Delhi',
+          addressLocality: 'Noida',
           addressCountry: 'IN',
         },
         sameAs: [
@@ -327,7 +327,7 @@ export default function App() {
     } else if (loc.pathname === '/contact') {
       title = 'Contact Us | DivyaShakti Occult Sciences';
       description =
-        'Connect with DivyaShakti Occult Sciences in Delhi, India for program enquiries, upcoming live batch details and spiritual learning guidance.';
+        'Connect with DivyaShakti Occult Sciences in Noida, India for program enquiries, upcoming live batch details and spiritual learning guidance.';
     } else if (loc.pathname === '/thank-you') {
       title = 'Thank You | DivyaShakti Occult Sciences';
       noindex = true;

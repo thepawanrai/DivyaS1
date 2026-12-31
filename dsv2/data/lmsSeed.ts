@@ -936,7 +936,7 @@ export function buildInitialLmsState(): LmsState {
       brandTitle: SITE_CONFIG.brandName,
       signatoryName: 'Acharya Kavita Menon',
       signatoryTitle: 'Academic Director & Lead Faculty',
-      instituteCredentials: 'MSME Registered · ISO 9001:2015 Certified · Delhi, India',
+      instituteCredentials: 'MSME Registered · ISO 9001:2015 Certified · Noida, India',
       certificatePrefix: 'DSOS',
       allowSelfRegistration: true,
       defaultPassingScore: 70,

@@ -124,7 +124,7 @@ const TOP_MARQUEE_ITEMS = [
   { icon: Award, label: 'MSME Registered & ISO 9001:2015 Certified' },
   { icon: Layers, label: 'Angel Reiki, Money Reiki, Angel Nitika & More' },
   { icon: BookOpen, label: 'Instant ₹99 Digital Remedy Guides' },
-  { icon: Globe, label: 'Delhi, India · Learn Live From Anywhere' },
+  { icon: Globe, label: 'Noida, India · Learn Live From Anywhere' },
 ];
 
 const HOME_SIGNATURE_PROGRAMS = PROGRAMS.filter(

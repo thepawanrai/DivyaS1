@@ -403,17 +403,16 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
             </div>
 
             {spotlightCourse && (
-              <div className="ds-oc-hero-visual">
-                <div className="ds-hero-cutout-wrap ds-oc-hero-cutout">
+              <div className="ds-oc-spotlight">
+                <div className="ds-oc-spotlight-media">
                   <BrandImage
-                    src="/src/assets/images/hero_courses_cutout.png"
-                    alt="Smiling Indian learner holding a tablet for DivyaShakti online courses"
-                    className="ds-hero-cutout-img"
-                    objectPosition="center bottom"
+                    src={spotlightCourse.image}
+                    alt={spotlightCourse.imageAlt}
+                    className="ds-oc-spotlight-img"
                     loading="eager"
                   />
                 </div>
-                <div className="ds-oc-hero-caption">
+                <div className="ds-oc-spotlight-body">
                   <div className="ds-oc-meta-line">
                     <span>Featured Track</span>
                     <span aria-hidden="true">&middot;</span>
@@ -421,15 +420,14 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
                     <span aria-hidden="true">&middot;</span>
                     <span>{getTotalLessons(spotlightCourse)} Lessons</span>
                   </div>
-                  <div className="ds-oc-hero-caption-row">
-                    <div>
-                      <h2 className="ds-oc-spotlight-title">{spotlightCourse.title}</h2>
-                      <span className="ds-oc-price-main tabular-nums">
-                        {spotlightCourse.price === 0
-                          ? 'Free'
-                          : formatINR(spotlightCourse.price)}
-                      </span>
-                    </div>
+                  <h2 className="ds-oc-spotlight-title">{spotlightCourse.title}</h2>
+                  <p className="ds-oc-spotlight-desc">{spotlightCourse.subtitle}</p>
+                  <div className="ds-oc-spotlight-foot">
+                    <span className="ds-oc-price-main tabular-nums">
+                      {spotlightCourse.price === 0
+                        ? 'Free'
+                        : formatINR(spotlightCourse.price)}
+                    </span>
                     <button
                       type="button"
                       className="btn btn-primary btn-sm"

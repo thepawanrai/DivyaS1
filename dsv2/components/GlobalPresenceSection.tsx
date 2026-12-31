@@ -60,7 +60,7 @@ interface MapHub {
 
 const INDIA_HUB: MapHub = {
   id: 'india',
-  label: 'Delhi, India (Headquarters)',
+  label: 'Noida, India (Headquarters)',
   countries: 'India · South Asia',
   note: 'Home of DivyaShakti Occult Sciences, broadcasting live interactive classes worldwide.',
   coords: [77.21, 28.61],
@@ -202,7 +202,7 @@ export const GlobalPresenceSection: React.FC<GlobalPresenceSectionProps> = ({
               preserveAspectRatio="xMidYMid meet"
               className="ds-global-svg"
               role="img"
-              aria-label="World map showing DivyaShakti students learning from 100+ countries connected to Delhi, India"
+              aria-label="World map showing DivyaShakti students learning from 100+ countries connected to Noida, India"
             >
               <defs>
                 <filter id="ds-pin-shadow" x="-30%" y="-20%" width="160%" height="160%">
@@ -238,7 +238,7 @@ export const GlobalPresenceSection: React.FC<GlobalPresenceSectionProps> = ({
                 ))}
               </g>
 
-              {/* Curved dashed golden routes radiating from Delhi, India */}
+              {/* Curved dashed golden routes radiating from Noida, India */}
               <g className="ds-global-arcs" aria-hidden="true">
                 {GLOBAL_HUBS.map((hub) => {
                   const isActive = activeHubId === hub.id;
@@ -292,13 +292,13 @@ export const GlobalPresenceSection: React.FC<GlobalPresenceSectionProps> = ({
                   );
                 })}
 
-                {/* Origin Pin: Delhi, India */}
+                {/* Origin Pin: Noida, India */}
                 <g
                   transform={`translate(${originX.toFixed(1)}, ${originY.toFixed(1)})`}
                   className={`ds-global-pin is-origin${activeHubId === 'india' ? ' is-active' : ''}`}
                   tabIndex={0}
                   role="button"
-                  aria-label="Delhi, India - DivyaShakti Headquarters"
+                  aria-label="Noida, India - DivyaShakti Headquarters"
                   aria-pressed={activeHubId === 'india'}
                   onMouseEnter={() => setActiveHubId('india')}
                   onFocus={() => setActiveHubId('india')}

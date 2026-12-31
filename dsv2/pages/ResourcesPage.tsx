@@ -134,7 +134,7 @@ const DIRECTORY_GROUPS: ResourceDirectoryGroup[] = [
         title: 'About DivyaShakti',
         path: '/about',
         description: 'Learn about our vision, mission, structured teaching philosophy, and MSME / ISO credentials.',
-        meta: 'Delhi, India',
+        meta: 'Noida, India',
       },
       {
         title: 'Community Rules',
@@ -484,7 +484,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ onNavigate }) => {
                 <div>
                   <h2 className="ds-res-help-title">Looking for something specific?</h2>
                   <p className="ds-res-help-desc">
-                    Browse our Help Center FAQs or reach out directly to our team in Delhi for batch guidance and support.
+                    Browse our Help Center FAQs or reach out directly to our team in Noida for batch guidance and support.
                   </p>
                 </div>
               </div>

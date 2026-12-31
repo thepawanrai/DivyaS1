@@ -7132,7 +7132,7 @@ body.gow-body,
   }
 
   .ds-footer-socials {
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   /* Clean mobile meta bar with no cramped vertical divider lines */
@@ -7708,17 +7708,17 @@ html[data-theme="light"] .ds-footer-social-btn {
 
 html[data-theme="light"] .ds-footer-watermark-svg stop:nth-child(1) {
   stop-color: #C49218;
-  stop-opacity: 0.53;
+  stop-opacity: 0.66;
 }
 
 html[data-theme="light"] .ds-footer-watermark-svg stop:nth-child(2) {
   stop-color: #A87710;
-  stop-opacity: 0.30;
+  stop-opacity: 0.38;
 }
 
 html[data-theme="light"] .ds-footer-watermark-svg stop:nth-child(3) {
   stop-color: #8C620D;
-  stop-opacity: 0.11;
+  stop-opacity: 0.14;
 }
 
 html[data-theme="light"] .ds-chat-panel {
@@ -23439,10 +23439,107 @@ html[data-theme="light"] .ds-oc-hero-caption {
     padding: 22px 18px;
   }
 
-  /* Keep footer copyright/credits clear of bottom floating buttons */
+  /* Center the entire main footer (logo, intro, social icons, columns & links) on mobile */
   .ds-footer {
     padding-top: 40px;
-    padding-bottom: 72px;
+    padding-bottom: 74px;
+    text-align: center;
+  }
+
+  .ds-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-bottom: 26px;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .ds-footer-brand-col,
+  .ds-footer-col {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ds-footer-brand-col > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ds-footer-brand-col .ds-web-logo-footer,
+  .ds-footer-brand-col .ds-brand-mark {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+
+  .ds-footer-desc {
+    margin: 14px auto 16px;
+    text-align: center;
+    max-width: 40ch;
+  }
+
+  .ds-footer-socials {
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  .ds-footer-location {
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ds-footer-heading {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .ds-footer-list {
+    width: 100%;
+    justify-items: center;
+    text-align: center;
+    gap: 9px;
+  }
+
+  .ds-footer-list li {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .ds-footer-list a {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .ds-footer-contact-line {
+    text-align: center;
+    width: 100%;
+  }
+
+  /* Course landing page footer clears side floating icons on mobile */
+  .ds-lp-footer {
+    padding: 36px 0 74px;
+    text-align: center;
+  }
+
+  .ds-lp-footer-inner {
+    align-items: center;
+    text-align: center;
+  }
+
+  .ds-lp-footer-links {
+    justify-content: center;
+    gap: 8px 12px;
   }
 
   .ds-footer-watermark-svg {
@@ -23863,6 +23960,354 @@ html[data-theme="light"] .ds-oc-hero-caption {
     font-size: clamp(9.2px, 2.75vw, 10.6px);
   }
 }
+
+/* =========================================================================
+   GLOBAL MOBILE RESPONSIVE SAFETY & SECTION ALIGNMENT POLISH
+   ========================================================================= */
+html,
+body,
+.ds-site-shell {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.ds-main img,
+.ds-main video,
+.ds-main iframe {
+  max-width: 100%;
+}
+
+.ds-aff-table-wrap {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 900px) {
+  .ds-intro-grid,
+  .ds-live-grid,
+  .ds-detail-hero-grid,
+  .ds-detail-overview-grid,
+  .ds-two-col-even,
+  .ds-contact-grid,
+  .ds-mentor-showcase,
+  .ds-mentor-detail-grid,
+  .ds-workshop-card,
+  .ds-about-cred-grid,
+  .ds-about-diploma-grid,
+  .ds-about-faculty-split,
+  .ds-about-cred-grid.ds-about-cred-reverse,
+  .ds-oc-hero-grid,
+  .ds-oc-bundle,
+  .ds-adm-grid,
+  .ds-help-banner,
+  .ds-auth-split,
+  .ds-global-grid,
+  .ds-aff-hero-grid,
+  .ds-aff-join-grid,
+  .ds-aff-leaderboard-grid,
+  .ds-aff-estimator,
+  .ds-aff-faq-layout,
+  .ds-inst-hero-grid,
+  .ds-inst-step-panel,
+  .ds-inst-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-workshop-actions {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ds-workshop-actions .btn {
+    flex: 1 1 160px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Consistent centered section rhythm across mobile pages */
+  .section-head,
+  .ds-section-head,
+  .ds-page-hero-inner,
+  .ds-detail-hero-copy,
+  .ds-intro-copy,
+  .ds-live-copy,
+  .ds-contact-info-col,
+  .ds-mentor-detail-copy,
+  .ds-offerings-tier-body,
+  .ds-about-highlight-card,
+  .ds-about-mentor-card {
+    text-align: center;
+  }
+
+  .ds-page-hero-actions,
+  .ds-hero-cta-row,
+  .ds-detail-hero-actions,
+  .ds-offerings-tier-actions,
+  .ds-contact-socials,
+  .ds-oc-hero-actions,
+  .ds-aff-hero-cta,
+  .ds-inst-hero-actions,
+  .ds-pdp-actions,
+  .ds-cta-row {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .ds-contact-socials {
+    display: flex;
+    width: 100%;
+  }
+
+  .ds-mini-mentor {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .ds-about-mentor-monogram,
+  .ds-about-trust-icon {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ds-about-mentor-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ds-about-cred-grid,
+  .ds-about-diploma-grid,
+  .ds-about-faculty-split {
+    gap: 20px;
+  }
+
+  .ds-bonus-split-card,
+  .bonus-split-card {
+    grid-template-columns: 1fr;
+  }
+
+  .bonus-content {
+    padding: 22px 18px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .bonus-highlights {
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .ds-offerings-tier-card {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
+  }
+
+  .ds-offerings-tier-media {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ds-mentor-detail-card {
+    padding: 22px 16px;
+  }
+
+  .ds-mentor-detail-photo {
+    max-width: 260px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ds-mentor-two-col {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .ds-contact-item {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .ds-recognition-strip {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .ds-aff-table th,
+  .ds-aff-table td {
+    padding: 11px 12px;
+    font-size: 0.84rem;
+  }
+
+  .ds-inst-reasons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-inst-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-inst-impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-help-topics-grid,
+  .ds-journey-grid,
+  .archangel-grid,
+  .why-grid-6,
+  .platform-pillars-grid,
+  .ds-three-col-grid,
+  .ds-credentials-grid,
+  .ds-tier-strip,
+  .ds-modality-cat-grid,
+  .ds-programs-grid,
+  .ds-category-grid,
+  .ds-courses-grid,
+  .ds-blog-grid,
+  .ds-dp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-lms-auth-card,
+  .ds-lms-gate-card,
+  .ds-verify-box,
+  .ds-cert-modal-inner {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ds-lms-two-col,
+  .ds-lms-notes-grid,
+  .ds-lms-demo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-adm-card,
+  .ds-contact-form-card,
+  .ds-pdp-card,
+  .ds-checkout-card,
+  .ds-pn-detail-card {
+    padding: 20px 16px;
+  }
+
+  .ds-pdp-trust-row {
+    gap: 8px;
+  }
+
+  .ds-pdp-trust-row > * {
+    min-width: 0;
+    word-break: break-word;
+    text-align: center;
+  }
+
+  .ds-urgency-banner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 16px 14px;
+  }
+
+  .ds-urgency-units {
+    justify-content: center;
+  }
+
+  .ds-urgency-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ds-article-callout-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ds-article-callout-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .ds-detail-hero-actions .btn,
+  .ds-offerings-tier-actions .btn,
+  .ds-workshop-actions .btn,
+  .ds-lp-hero .btn,
+  .ds-contact-form-card .btn,
+  .ds-adm-card .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ds-workshop-meta-grid,
+  .ds-detail-quick-facts,
+  .ds-check-grid,
+  .ds-form-row-2,
+  .ds-lms-kpi-grid,
+  .ds-lms-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-lms-auth-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ds-pdp-trust-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ds-pn-table-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    text-align: left;
+  }
+
+  .ds-global-readout,
+  .ds-global-card {
+    text-align: center;
+  }
+
+  .ds-hero-highlight-title,
+  .hero-highlight-title {
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+
+  .ds-section-pad,
+  .section-pad {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ds-footer-grid {
+    gap: 26px;
+  }
+
+  .ds-footer-social-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ds-inst-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-lms-auth-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-book-hero-stats {
+    gap: 10px 10px;
+  }
+}
+
 
 
 

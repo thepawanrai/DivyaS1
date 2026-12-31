@@ -81,7 +81,7 @@ const PAGE_LINKS: SearchResultItem[] = [
     title: 'About DivyaShakti',
     subtitle: 'Mission, philosophy, and credentials',
     href: '/about',
-    keywords: 'about divyashakti mission iso msme delhi',
+    keywords: 'about divyashakti mission iso msme noida',
   },
   {
     id: 'page-blog',

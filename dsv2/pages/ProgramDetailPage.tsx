@@ -191,15 +191,17 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({
               </div>
             </div>
 
-            <div className="hero-art-col ds-lp-hero-cutout-col">
-              <div className="ds-hero-cutout-wrap ds-lp-hero-cutout">
-                <BrandImage
-                  src="/src/assets/images/hero_program_guide_cutout.png"
-                  alt="Serene Indian spiritual guide welcoming learners with folded hands"
-                  className="ds-hero-cutout-img"
-                  objectPosition="center bottom"
-                  loading="eager"
-                />
+            <div className="hero-art-col">
+              <div className="hero-vsl-card">
+                <div className="hero-art-frame">
+                  <BrandImage
+                    src={program.image}
+                    alt={program.imageAlt}
+                    className="hero-art-img"
+                    objectPosition="center top"
+                    loading="eager"
+                  />
+                </div>
               </div>
 
               <div className="hero-offer-meta">

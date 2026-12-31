@@ -113,7 +113,7 @@ const ABOUT_FAQS = [
   {
     question: 'What is DivyaShakti Occult Sciences all about?',
     answer:
-      'DivyaShakti Occult Sciences is a dedicated learning platform based in Delhi, India, focused on bringing rare, authentic, and specialised occult modalities into a clear, structured, and modern online learning experience.',
+      'DivyaShakti Occult Sciences is a dedicated learning platform based in Noida, India, focused on bringing rare, authentic, and specialised occult modalities into a clear, structured, and modern online learning experience.',
   },
   {
     question: 'What courses and programs do you offer?',
@@ -171,7 +171,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       <PageHero
         kicker={SITE_CONFIG.philosophy}
         title="About DivyaShakti Occult Sciences"
-        subtitle="A dedicated Occult Sciences learning platform based in Delhi, India, uniting ancient wisdom, rare modalities, and structured live online education for seekers across 100+ countries."
+        subtitle="A dedicated Occult Sciences learning platform based in Noida, India, uniting ancient wisdom, rare modalities, and structured live online education for seekers across 100+ countries."
         bgImage={aboutHeroImg}
       >
         <a
@@ -316,7 +316,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       <section className="section-pad ds-section-alt" aria-labelledby="about-msme-heading">
         <div className="container ds-about-cred-grid ds-about-cred-reverse">
           <Reveal className="ds-about-cred-visual">
-            <div className="ds-about-plaque is-msme" role="img" aria-label="MSME Registered enterprise credential plaque for DivyaShakti Occult Sciences, Delhi, India">
+            <div className="ds-about-plaque is-msme" role="img" aria-label="MSME Registered enterprise credential plaque for DivyaShakti Occult Sciences, Noida, India">
               <div className="ds-about-plaque-inner">
                 <span className="ds-about-plaque-eyebrow">Government of India Recognition</span>
                 <ShieldCheck size={44} className="ds-about-plaque-icon" aria-hidden="true" />
@@ -335,7 +335,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               MSME Registered Learning Platform
             </h2>
             <p className="ds-prose">
-              Recognised under Micro, Small and Medium Enterprises (MSME), India, {SITE_CONFIG.brandName} is rooted in Delhi while welcoming curious minds, spiritual seekers, and practitioners across 100+ countries.
+              Recognised under Micro, Small and Medium Enterprises (MSME), India, {SITE_CONFIG.brandName} is rooted in Noida while welcoming curious minds, spiritual seekers, and practitioners across 100+ countries.
             </p>
             <p className="ds-prose">
               We publish transparent program status, clearly distinguishing confirmed live offerings from upcoming self-paced tracks, so every learner can enroll with clarity and confidence.
