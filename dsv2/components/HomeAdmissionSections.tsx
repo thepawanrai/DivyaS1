@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Loader2, PhoneCall, X } from 'lucide-react';
 const admissionGuideWomanCutout = '/src/assets/images/admission_guide_woman_cutout.png';
 const expertCounsellorsPair = '/src/assets/images/expert_counsellors_pair_1798554486168.jpg';
-const expertCounsellorsPairLight = '/src/assets/images/expert_counsellors_pair_light_1798560255261.jpg';
+const expertCounsellorsPairLight = '/src/assets/images/expert_counsellors_pair_light_cutout.png';
 import { useLms } from '../context/LmsContext';
 import { PROGRAMS } from '../data/siteData';
 import { normalizeIndianPhone, submitEnquiry } from '../utils/enquiry';

@@ -14,7 +14,7 @@ import { ResourcesMegaMenu } from './ResourcesMegaMenu';
 import { MegaMenu, type MegaMenuMode, type MegaSubjectId } from './MegaMenu';
 import { SearchModal } from './SearchModal';
 import { getWhatsAppEnquiryUrl, SITE_CONFIG } from '../config/siteConfig';
-import { PROGRAMS } from '../data/siteData';
+import { DIGITAL_PRODUCTS, PROGRAMS, SELF_PACED_COURSES } from '../data/siteData';
 import { useCart } from '../context/CartContext';
 import { useLms } from '../context/LmsContext';
 import { formatRoleLabel, getInitials } from '../utils/lmsCrypto';
@@ -42,6 +42,147 @@ const FLAGSHIP_LINKS = [
   { label: 'Money Reiki', path: '/programs/money-reiki' },
   { label: 'Angel Nitika', path: '/programs/angel-nitika-activation' },
 ];
+
+interface MobileSubmenuGroup {
+  heading: string;
+  links: Array<{ label: string; href: string }>;
+}
+
+const MOBILE_SUBMENUS: Record<string, MobileSubmenuGroup[]> = {
+  '/offerings': [
+    {
+      heading: 'Explore',
+      links: [
+        { label: 'All Offerings', href: '/offerings' },
+        { label: 'All Programs', href: '/programs' },
+        { label: 'Our Modalities (100+)', href: '/modalities' },
+        { label: 'Self-Paced Courses', href: '/courses' },
+        { label: 'Live Workshops', href: '/live-workshops' },
+      ],
+    },
+    {
+      heading: 'Live Programs',
+      links: PROGRAMS.map((prog) => ({
+        label: prog.shortTitle,
+        href: `/programs/${prog.slug}`,
+      })),
+    },
+    {
+      heading: 'Digital Remedy Guides (₹99)',
+      links: [
+        { label: 'All Digital Remedy Guides', href: '/digital-products' },
+        ...DIGITAL_PRODUCTS.map((doc) => ({
+          label: doc.title,
+          href: `/digital-products/${doc.slug}`,
+        })),
+      ],
+    },
+  ],
+  '/courses': [
+    {
+      heading: 'Self-Paced Learning',
+      links: [
+        { label: 'All Self-Paced Courses', href: '/courses' },
+        { label: 'Student Portal / LMS', href: '/dashboard' },
+        ...SELF_PACED_COURSES.map((course) => ({
+          label: course.title,
+          href: '/courses',
+        })),
+      ],
+    },
+    {
+      heading: 'Signature Programs',
+      links: PROGRAMS.map((prog) => ({
+        label: prog.shortTitle,
+        href: `/programs/${prog.slug}`,
+      })),
+    },
+  ],
+  '/live-workshops': [
+    {
+      heading: 'Live Learning',
+      links: [
+        { label: 'All Live Workshops', href: '/live-workshops' },
+        { label: 'All Programs', href: '/programs' },
+      ],
+    },
+    {
+      heading: 'Upcoming & Signature Live',
+      links: PROGRAMS.map((prog) => ({
+        label: prog.shortTitle,
+        href: `/programs/${prog.slug}`,
+      })),
+    },
+  ],
+  '/resources': [
+    {
+      heading: 'Journal & Learning',
+      links: [
+        { label: 'All Resources Hub', href: '/resources' },
+        { label: 'Blog & Learning Journal', href: '/blog' },
+        { label: 'Our Modalities (100+)', href: '/modalities' },
+        { label: 'Digital Remedy Guides (₹99)', href: '/digital-products' },
+        { label: 'All Offerings', href: '/offerings' },
+        { label: 'Explore Programs', href: '/programs' },
+      ],
+    },
+    {
+      heading: 'Partner & Community',
+      links: [
+        { label: 'Affiliate Program', href: '/affiliate-program' },
+        { label: 'Become an Instructor', href: '/become-instructor' },
+        { label: 'Refer a Friend', href: '/refer-a-friend' },
+        { label: 'Testimonials', href: '/testimonials' },
+        { label: 'Live Workshops', href: '/live-workshops' },
+        { label: 'Self-Paced Courses', href: '/courses' },
+        { label: 'Community Rules', href: '/community-rules' },
+      ],
+    },
+    {
+      heading: 'Support & Tools',
+      links: [
+        { label: 'Help Center', href: '/help-center' },
+        { label: 'Verify Certificate', href: '/verify-certificate' },
+        { label: 'Pay Now', href: '/pay-now' },
+        { label: 'Student Portal / LMS', href: '/dashboard' },
+        { label: 'Grievances & Concerns', href: '/grievances' },
+        { label: 'Privacy & Refund Policies', href: '/privacy-policy' },
+      ],
+    },
+  ],
+  '/about': [
+    {
+      heading: 'DivyaShakti',
+      links: [
+        { label: 'Our Story', href: '/about' },
+        { label: 'Vision & Mission', href: '/about#vision-mission' },
+        { label: 'Credentials & Recognition', href: '/about#credentials' },
+        { label: 'Resources & Blog', href: '/resources' },
+      ],
+    },
+    {
+      heading: 'For Learners',
+      links: [
+        { label: 'Testimonials', href: '/testimonials' },
+        { label: 'Affiliate Program', href: '/affiliate-program' },
+        { label: 'Become an Instructor', href: '/become-instructor' },
+        { label: 'Refer a Friend', href: '/refer-a-friend' },
+        { label: 'Help Center', href: '/help-center' },
+        { label: 'Contact & Support', href: '/contact' },
+      ],
+    },
+    {
+      heading: 'Community & Trust',
+      links: [
+        { label: 'Community Rules', href: '/community-rules' },
+        { label: 'Grievances', href: '/grievances' },
+        { label: 'Privacy Policy', href: '/privacy-policy' },
+        { label: 'Refund Policy', href: '/refund-policy' },
+        { label: 'Disclaimer', href: '/disclaimer' },
+      ],
+    },
+  ],
+};
 
 function InstagramIcon() {
   return (
@@ -153,6 +294,7 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
   children,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedMobileMenu, setExpandedMobileMenu] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -189,6 +331,7 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
 
   useEffect(() => {
     setMobileOpen(false);
+    setExpandedMobileMenu(null);
     setOpenMenu(null);
   }, [currentPath]);
 
@@ -546,17 +689,80 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
         {!isProgramLanding && mobileOpen && (
           <nav className="mobile-nav-drawer ds-mobile-drawer" aria-label="Mobile navigation">
             <div className="container ds-mobile-drawer-inner">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.path}
-                  href={item.path}
-                  onClick={makeNavHandler(onNavigate, item.path)}
-                  className={`mobile-nav-link${isNavActive(item.path) ? ' is-active' : ''}`}
-                  aria-current={isNavActive(item.path) ? 'page' : undefined}
-                >
-                  {item.label}
-                </a>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const subGroups = MOBILE_SUBMENUS[item.path];
+                const isExpanded = expandedMobileMenu === item.path;
+                if (!subGroups) {
+                  return (
+                    <a
+                      key={item.path}
+                      href={item.path}
+                      onClick={makeNavHandler(onNavigate, item.path)}
+                      className={`mobile-nav-link${isNavActive(item.path) ? ' is-active' : ''}`}
+                      aria-current={isNavActive(item.path) ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                }
+
+                const panelId = `ds-mobile-submenu-${item.path.replace(/[^a-z0-9]/gi, '')}`;
+                return (
+                  <div
+                    key={item.path}
+                    className={`ds-mobile-nav-group${isExpanded ? ' is-open' : ''}`}
+                  >
+                    <div className="ds-mobile-nav-row">
+                      <a
+                        href={item.path}
+                        onClick={makeNavHandler(onNavigate, item.path)}
+                        className={`mobile-nav-link ds-mobile-nav-parent${isNavActive(item.path) ? ' is-active' : ''}`}
+                        aria-current={isNavActive(item.path) ? 'page' : undefined}
+                      >
+                        {item.label}
+                      </a>
+                      <button
+                        type="button"
+                        className="ds-mobile-subtoggle"
+                        aria-expanded={isExpanded}
+                        aria-controls={panelId}
+                        aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${item.label} submenu`}
+                        onClick={() =>
+                          setExpandedMobileMenu((prev) =>
+                            prev === item.path ? null : item.path,
+                          )
+                        }
+                      >
+                        <ChevronDown size={18} aria-hidden="true" />
+                      </button>
+                    </div>
+                    {isExpanded && (
+                      <div id={panelId} className="ds-mobile-submenu">
+                        {subGroups.map((group) => (
+                          <div key={group.heading} className="ds-mobile-submenu-group">
+                            <div className="ds-mobile-submenu-heading">
+                              {group.heading}
+                            </div>
+                            <ul className="ds-mobile-submenu-list">
+                              {group.links.map((link) => (
+                                <li key={`${group.heading}-${link.label}`}>
+                                  <a
+                                    href={link.href}
+                                    onClick={makeNavHandler(onNavigate, link.href)}
+                                    className="ds-mobile-submenu-link"
+                                  >
+                                    {link.label}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
               <a
                 href="/pay-now"
                 onClick={makeNavHandler(onNavigate, '/pay-now')}
