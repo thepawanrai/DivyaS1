@@ -90,7 +90,7 @@ export const SiteLoader: React.FC = () => {
 
   useEffect(() => {
     const fadeTimer = window.setTimeout(() => setPhase('fading'), 3000);
-    const doneTimer = window.setTimeout(() => setPhase('done'), 3450);
+    const doneTimer = window.setTimeout(() => setPhase('done'), 3520);
     return () => {
       window.clearTimeout(fadeTimer);
       window.clearTimeout(doneTimer);
@@ -99,6 +99,38 @@ export const SiteLoader: React.FC = () => {
 
   if (phase === 'done') return null;
 
+  const renderLogoStage = (src: string, themeClass: string) => (
+    <div className={`ds-loader-logo-stage ${themeClass}`} aria-hidden="true">
+      <img
+        src={src}
+        alt=""
+        className="ds-loader-slice ds-loader-emblem"
+        referrerPolicy="no-referrer"
+      />
+      <img
+        src={src}
+        alt=""
+        className="ds-loader-slice ds-loader-divider"
+        referrerPolicy="no-referrer"
+      />
+      <img
+        src={src}
+        alt=""
+        className="ds-loader-slice ds-loader-wordmark"
+        referrerPolicy="no-referrer"
+      />
+      <div
+        className="ds-loader-shimmer-mask"
+        style={{
+          WebkitMaskImage: `url(${src})`,
+          maskImage: `url(${src})`,
+        }}
+      >
+        <div className="ds-loader-shimmer-beam" />
+      </div>
+    </div>
+  );
+
   return (
     <div
       className={`ds-loader${phase === 'fading' ? ' is-fading' : ''}`}
@@ -106,19 +138,10 @@ export const SiteLoader: React.FC = () => {
       aria-live="polite"
       aria-label={`Loading ${SITE_CONFIG.brandName}`}
     >
+      <div className="ds-loader-aura" aria-hidden="true" />
       <div className="ds-loader-inner">
-        <img
-          src={SITE_CONFIG.assets.logoUrlLight}
-          alt={SITE_CONFIG.brandName}
-          className="ds-loader-logo ds-logo-theme-light"
-          referrerPolicy="no-referrer"
-        />
-        <img
-          src={SITE_CONFIG.assets.logoUrl}
-          alt={SITE_CONFIG.brandName}
-          className="ds-loader-logo ds-logo-theme-dark"
-          referrerPolicy="no-referrer"
-        />
+        {renderLogoStage(SITE_CONFIG.assets.logoUrlLight, 'ds-logo-theme-light')}
+        {renderLogoStage(SITE_CONFIG.assets.logoUrl, 'ds-logo-theme-dark')}
       </div>
     </div>
   );
@@ -958,19 +981,36 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
           </svg>
           <div className="container footer-bottom ds-footer-bottom">
             <p className="footer-copyright ds-footer-credit">
-              <span className="ds-footer-credit-line">
-                Copyright &copy; 2027 DivyaShakti Occult Sciences
+              <span className="ds-footer-credit-desktop">
+                <span className="ds-footer-credit-line">
+                  Copyright &copy; 2027 DivyaShakti Occult Sciences
+                </span>
+                <span className="ds-footer-credit-sep"> | </span>
+                <span className="ds-footer-credit-line">
+                  Developed by{' '}
+                  <a
+                    href="https://www.astroexperts.online"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Astro Experts
+                  </a>
+                </span>
               </span>
-              <span className="ds-footer-credit-sep"> | </span>
-              <span className="ds-footer-credit-line">
-                Developed by{' '}
-                <a
-                  href="https://www.astroexperts.online"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Astro Experts
-                </a>
+              <span className="ds-footer-credit-mobile">
+                <span className="ds-footer-credit-mobile-line">
+                  Copyright &copy; 2027 DivyaShakti Occult Sciences
+                </span>
+                <span className="ds-footer-credit-mobile-line">
+                  Developed by{' '}
+                  <a
+                    href="https://www.astroexperts.online"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Astro Experts
+                  </a>
+                </span>
               </span>
             </p>
           </div>
