@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ChevronDown,
-  ChevronRight,
   Menu,
   Search,
   ShoppingBag,
@@ -36,16 +35,6 @@ const NAV_ITEMS = [
   { label: 'Resources', shortLabel: 'Resources', path: '/resources', menu: 'resources' as const },
   { label: 'About', shortLabel: 'About', path: '/about', menu: 'about' as const },
   { label: 'Contact', shortLabel: 'Contact', path: '/contact' },
-];
-
-const ABOUT_DROPDOWN_ITEMS = [
-  { label: 'About DivyaShakti', path: '/about' },
-  { label: 'Testimonials', path: '/testimonials' },
-  { label: 'Affiliate Program', path: '/affiliate-program' },
-  { label: 'Become an Instructor', path: '/become-instructor' },
-  { label: 'Refer a Friend', path: '/refer-a-friend' },
-  { label: 'Community Rules', path: '/community-rules' },
-  { label: 'Grievances', path: '/grievances' },
 ];
 
 const FLAGSHIP_LINKS = [
@@ -147,7 +136,6 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
   const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<number | null>(null);
-  const subStripRef = useRef<HTMLDivElement>(null);
   const { itemCount, openCart } = useCart();
   const { currentUser } = useLms();
 
@@ -239,10 +227,6 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
       );
     }
     return currentPath === itemPath || currentPath.startsWith(`${itemPath}/`);
-  };
-
-  const scrollSubStrip = () => {
-    subStripRef.current?.scrollBy({ left: 180, behavior: 'smooth' });
   };
 
   const whatsappUrl =
@@ -439,7 +423,7 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
 
             {/* Sub-Header Flagship Strip - Tablet & Mobile scrollable */}
             <div className="ds-subheader-mobile" role="navigation" aria-label="Quick flagship offerings">
-              <div className="ds-subheader-scroll" ref={subStripRef}>
+              <div className="ds-subheader-scroll">
                 <div className="ds-subheader-scroll-inner">
                   <a
                     href="/offerings"
@@ -460,14 +444,6 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
                   ))}
                 </div>
               </div>
-              <button
-                type="button"
-                className="ds-subheader-nudge"
-                aria-label="Scroll for more offerings"
-                onClick={scrollSubStrip}
-              >
-                <ChevronRight size={16} aria-hidden="true" />
-              </button>
             </div>
           </>
         )}
@@ -558,25 +534,6 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
                   {item.label}
                 </a>
               ))}
-              <div className="ds-mobile-extra-links">
-                <a
-                  href="/blog"
-                  onClick={makeNavHandler(onNavigate, '/blog')}
-                  className="ds-mobile-sub-link"
-                >
-                  Blog &amp; Journal
-                </a>
-                {ABOUT_DROPDOWN_ITEMS.slice(1).map((sub) => (
-                  <a
-                    key={sub.path}
-                    href={sub.path}
-                    onClick={makeNavHandler(onNavigate, sub.path)}
-                    className="ds-mobile-sub-link"
-                  >
-                    {sub.label}
-                  </a>
-                ))}
-              </div>
               <a
                 href="/pay-now"
                 onClick={makeNavHandler(onNavigate, '/pay-now')}
@@ -1001,14 +958,20 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
           </svg>
           <div className="container footer-bottom ds-footer-bottom">
             <p className="footer-copyright ds-footer-credit">
-              Copyright &copy; 2027 DivyaShakti Occult Sciences | Developed by{' '}
-              <a
-                href="https://www.astroexperts.online"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Astro Experts
-              </a>
+              <span className="ds-footer-credit-line">
+                Copyright &copy; 2027 DivyaShakti Occult Sciences
+              </span>
+              <span className="ds-footer-credit-sep"> | </span>
+              <span className="ds-footer-credit-line">
+                Developed by{' '}
+                <a
+                  href="https://www.astroexperts.online"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Astro Experts
+                </a>
+              </span>
             </p>
           </div>
         </div>
